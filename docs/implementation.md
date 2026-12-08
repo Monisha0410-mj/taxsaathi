@@ -349,16 +349,21 @@ Make TaxSaathi publicly accessible for demonstration on zero-cost infrastructure
 
 ### Implementation Steps
 1. **Optimize for Render Free Tier:**
-   - **Precompute Locally:** Commit `data_processed/faiss_index.bin`, `data_processed/chunks_metadata.json`, and `data_processed/tax_announcements.csv` to the repository so Render **never** runs PDF extraction or embedding generation at startup.
-   - **Memory Optimization:** Cache the FAISS index and embedding model using `@st.cache_resource` in Streamlit so they load once per worker.
-2. **Create Render configuration:**
-   - **Start Command:** `streamlit run src/ui/app.py --server.port $PORT --server.address 0.0.0.0`
-   - **Environment Variables:** Set `GROQ_API_KEY` securely in the Render Dashboard (never in code).
+   - **Precompute Locally:** `data/Chroma/` (249 chunks) and `data/processed/tax_announcements.csv` (159 rows) + the 5 PDFs in `data/` are committed to Git so Render **never** runs PDF extraction or embedding generation at startup.
+   - **Memory Optimization:** `requirements.txt` uses `fastembed>=0.3.0` (ONNX Runtime) + `chromadb>=0.5.0` + `fastapi>=0.115.0` + `uvicorn>=0.30.0` (no PyTorch or Streamlit), and `src/api/main.py` initializes `TaxSaathiRetriever` once as a module-level singleton.
+   - **Git Sync Note:** Always commit and push `requirements.txt`, `render.yaml`, and `data/Chroma/` to GitHub (`main`) before triggering a Render build so Render installs `chromadb` and `fastembed`.
+2. **Render Configuration (`render.yaml`):**
+   - **Entry Point:** `src.api.main:app`
+   - **Python Version:** `3.11.9` (`PYTHON_VERSION=3.11.9`)
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `uvicorn src.api.main:app --host 0.0.0.0 --port $PORT`
+   - **Health Check Path:** `/health`
+   - **Environment Variables:** Set `GROQ_API_KEY` (secret, `sync: false`) and `GROQ_MODEL=openai/gpt-oss-20b` in Render Dashboard.
 3. **Account for Free-Tier Limitations:**
-   - **RAM (~512 MB):** `all-MiniLM-L6-v2` + `faiss-cpu` + `streamlit` fits within 512 MB if embeddings are precomputed, but avoid loading multiple large models.
-   - **Sleeping Instances:** Render free web services spin down after inactivity (~15 minutes), causing a 30–60 second cold start on the next visit.
-   - **Ephemeral Disk:** Any runtime writes are lost on restart; all knowledge base files must be in the Git repo.
-   - **Alternatives:** If Render's free tier is unavailable or memory-constrained, **Hugging Face Spaces (Streamlit SDK, 16 GB RAM free)** or **Streamlit Community Cloud** are direct zero-cost alternatives.
+   - **RAM (~512 MB):** Precomputed `data/Chroma/` + ONNX `BAAI/bge-small-en-v1.5` fits within 512 MB, though first-request model download/load may spike memory briefly.
+   - **Sleeping Instances:** Render free web services spin down after 15 minutes of inactivity, causing a 30–60 second cold start.
+   - **Ephemeral Disk:** Runtime writes are lost on restart; all knowledge base files (`data/`, `data/processed/`, `data/Chroma/`) are served from the Git repo.
+   - **Alternatives:** If Render's 512 MB RAM or free tier is constrained, **Hugging Face Spaces (Docker/Python, 16 GB RAM free)** is a direct zero-cost alternative.
 4. **Final Deployment Verification Checklist:**
    - [ ] App loads welcome screen and 4 example prompts.
    - [ ] Live query returns plain-language answer + `Budget YYYY–YY, Paragraph X, Page Y` citation.

@@ -1,5 +1,6 @@
 """Phase 5: Grounded plain-language answer generation using Groq free-tier API."""
 
+import os
 from typing import Any
 
 from groq import Groq
@@ -7,7 +8,7 @@ from groq import Groq
 from src.retrieval.config import get_groq_api_key
 from src.retrieval.retriever import TaxSaathiRetriever
 
-GROQ_MODEL = "openai/gpt-oss-20b"
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 TEMPERATURE = 0.2
 MAX_TOKENS = 500
 
