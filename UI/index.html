@@ -1,0 +1,1803 @@
+<!-- Ask TaxSaathi (Desktop) -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask TaxSaathi — TaxSaathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#103158',
+        'secondary': '#244F78',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E9F1FF',
+        'on-secondary-container': '#003257',
+        'accent': '#E99A35',
+        'on-accent': '#2B1700',
+        'accent-container': '#FFEEDF',
+        'on-accent-container': '#482900',
+        'accent-text': '#885200',
+        'background': '#F7F5EF',
+        'on-background': '#1B1C18',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1C18',
+        'surface-subtle': '#F3F1EB',
+        'on-surface-subtle': '#474743',
+        'surface-muted': '#E4E2DD',
+        'on-surface-muted': '#30312D',
+        'outline': '#787772',
+        'outline-variant': '#E4E2DD',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#AA6800',
+        'on-warning': '#060606',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#482900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="w-64 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-4 flex flex-col gap-6">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2 px-2 pt-1">
+          <a href="#" class="flex items-center gap-2.5 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcWLO1QDcdbKcsJnQg8eIL60mawIRlkiDVSFi84tv4scwRPaKI2spcpqu0gP2wnwXUG6CT9zfpId7YKeoeMOdcFyLZC4QfNVm8rXF6-3j9yjp8YD0QwLh5pCJ0rBGHhH-v-0NgBsieS55w2hMNe8znd5LvU7pcT3OctNX_r7D5a3_vNdVe0blDc53-CFnMHMeepwKihWIjrKwwHMCGiykaH0t7BHQAHAt6p__XM7jPehle0EJ07-WGXYw" alt="TaxSaathi" class="h-8 w-auto object-contain">
+          </a>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="sidebar-toggle" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg">dock_to_left</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="flex flex-col gap-1">
+          <a href="../ask-taxsaathi-desktop/AskTaxSaathiDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Ask TaxSaathi</span>
+          </a>
+          <a href="../explore-years-desktop/ExploreBudgetYearsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Explore Budget Years</span>
+          </a>
+          <a href="../compare-changes-desktop/CompareTaxChangesDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Compare Tax Changes</span>
+          </a>
+          <a href="../explore-topics-desktop/ExploreTaxTopicsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Explore Tax Topics</span>
+          </a>
+          <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Budget Source Library</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Source Grounding & Preferences -->
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-3">
+        <div class="sidebar-label bg-surface-subtle rounded-md p-3 flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Source grounded" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">5 Official Speeches</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Union Budgets 2021–22 to 2025–26</p>
+        </div>
+        <button type="button" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change w-full text-left">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-label text-label-md">Preferences &amp; Scope</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Utility Header -->
+      <header class="bg-surface border-b border-outline-variant px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Ask TaxSaathi</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+            Source-Grounded Research Agent
+          </span>
+        </div>
+        <div class="flex items-center gap-2 text-on-surface-subtle">
+          <span class="material-symbols-outlined text-base text-secondary" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Paragraph-level citations · No personalised advice</span>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-8 py-8 max-w-5xl w-full mx-auto flex flex-col gap-8">
+        <!-- Hero Heading & AI Composer -->
+        <section class="flex flex-col gap-5">
+          <div class="flex flex-col gap-2">
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-primary text-balance">
+              Understand India&#39;s Budget, one question at a time.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-subtle max-w-prose text-pretty">
+              Ask about income-tax announcements across the last five Union Budget speeches (2021–22 to 2025–26) with exact paragraph and PDF page references.
+            </p>
+          </div>
+
+          <!-- Large AI Chat Input Box -->
+          <form id="ask-form" class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm flex flex-col gap-3">
+            <label for="chat-input" class="sr-only">Ask anything about income tax announcements</label>
+            <textarea id="chat-input" rows="2" placeholder="Ask anything about income tax announcements..." class="w-full border-0 bg-transparent p-1 font-body text-body-lg text-on-surface placeholder:text-on-surface-subtle focus:ring-0 resize-none"></textarea>
+            <div class="flex items-center justify-between gap-4 pt-2 border-t border-outline-variant">
+              <div class="flex items-center gap-2 text-on-surface-subtle">
+                <span class="material-symbols-outlined text-base text-accent-text" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Grounded exclusively in 2021–22 to 2025–26 speeches</span>
+              </div>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ask TaxSaathi</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Suggested Question Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+            <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-prompt="What changed in Budget 2025–26?" class="prompt-chip h-full bg-surface border border-outline-variant rounded-md p-4 hover:border-secondary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change flex items-start gap-3 cursor-pointer">
+              <span class="material-symbols-outlined text-accent-text text-lg mt-0.5" aria-hidden="true">auto_awesome</span>
+              <div class="flex flex-col gap-1">
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-primary text-balance">What changed in Budget 2025–26?</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">New regime slabs &amp; ₹12L rebate</p>
+              </div>
+            </div>
+
+            <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-prompt="How has the tax exemption limit changed over the years?" class="prompt-chip h-full bg-surface border border-outline-variant rounded-md p-4 hover:border-secondary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change flex items-start gap-3 cursor-pointer">
+              <span class="material-symbols-outlined text-accent-text text-lg mt-0.5" aria-hidden="true">trending_up</span>
+              <div class="flex flex-col gap-1">
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-primary text-balance">How has the tax exemption limit changed over the years?</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">5-year progression (2021–26)</p>
+              </div>
+            </div>
+
+            <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-prompt="What deductions were announced in Budget 2023–24?" class="prompt-chip h-full bg-surface border border-outline-variant rounded-md p-4 hover:border-secondary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change flex items-start gap-3 cursor-pointer">
+              <span class="material-symbols-outlined text-accent-text text-lg mt-0.5" aria-hidden="true">fact_check</span>
+              <div class="flex flex-col gap-1">
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-primary text-balance">What deductions were announced in Budget 2023–24?</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Standard deduction &amp; leave encashment</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Conversational Research Thread -->
+        <section aria-label="Conversation" class="flex flex-col gap-5">
+          <!-- User Query Bubble -->
+          <div class="flex justify-end">
+            <div class="bg-primary text-on-primary rounded-lg px-5 py-3.5 max-w-xl shadow-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md">
+                What changed in Budget 2025–26 for salaried taxpayers?
+              </p>
+            </div>
+          </div>
+
+          <!-- AI Grounded Response Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-5">
+            <header class="flex items-center justify-between gap-3 pb-3 border-b border-outline-variant">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">smart_toy</span>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">TaxSaathi Research Summary</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Grounded in Union Budget Speech 2025–26</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">verified</span>
+                <span>3 Citations</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-4 max-w-prose">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                In the Union Budget 2025–26 speech, the Finance Minister announced major personal income-tax relief under the <strong>New Tax Regime</strong>:
+              </p>
+
+              <ul class="flex flex-col gap-3 pl-5 list-disc text-on-surface">
+                <li class="font-body text-body-md text-pretty">
+                  <strong>No Income Tax up to ₹12 Lakh (₹12.75 Lakh for Salaried):</strong> Under the New Tax Regime, the Section 87A rebate threshold was raised so individuals earning up to ₹12,00,000 pay zero income tax. Including the ₹75,000 standard deduction, salaried taxpayers pay no tax up to ₹12,75,000.
+                </li>
+                <li class="font-body text-body-md text-pretty">
+                  <strong>Revised Slab Structure:</strong> The basic exemption limit increased to ₹4,00,000, with 5% on ₹4–8 lakh, 10% on ₹8–12 lakh, 15% on ₹12–16 lakh, 20% on ₹16–20 lakh, 25% on ₹20–24 lakh, and 30% above ₹24 lakh.
+                </li>
+                <li class="font-body text-body-md text-pretty">
+                  <strong>TDS Threshold Rationalisation:</strong> The TDS threshold on interest income for senior citizens doubled from ₹50,000 to ₹1,00,000, and the TDS threshold on rent was raised from ₹2,40,000 per year to ₹50,000 per month.
+                </li>
+              </ul>
+            </div>
+
+            <!-- Paragraph-level Source References -->
+            <div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">Source References</span>
+              <div class="flex flex-wrap gap-2">
+                <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-accent-container text-on-accent-container hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">menu_book</span>
+                  <span data-design-text-token="label-md">Budget 2025–26 · Para 118 · PDF p. 22</span>
+                </a>
+                <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-accent-container text-on-accent-container hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">menu_book</span>
+                  <span data-design-text-token="label-md">Budget 2025–26 · Para 119 · PDF p. 22</span>
+                </a>
+                <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-accent-container text-on-accent-container hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">menu_book</span>
+                  <span data-design-text-token="label-md">Budget 2025–26 · Para 122 · PDF p. 23</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Trust & Legal Disclaimer -->
+            <footer class="bg-surface-subtle rounded-md p-3.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-secondary text-lg shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle text-pretty">
+                <strong>Consult a tax professional for your situation.</strong> Budget announcements may differ from the final enacted law (Finance Act). TaxSaathi does not calculate personal tax liability or provide personalised tax advice.
+              </p>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const labels = document.querySelectorAll('.sidebar-label');
+      if (toggleBtn && sidebar && !toggleBtn.dataset.bound) {
+        toggleBtn.dataset.bound = '1';
+        toggleBtn.addEventListener('click', () => {
+          const collapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !collapsed);
+          labels.forEach(el => el.classList.toggle('hidden', collapsed));
+        });
+      }
+    })();
+    document.querySelectorAll('.prompt-chip').forEach(card => {
+      card.addEventListener('click', () => {
+        const input = document.getElementById('chat-input');
+        if (input) {
+          input.value = card.getAttribute('data-prompt') || '';
+          input.focus();
+        }
+      });
+    });
+  </script>
+
+
+</body></html>
+
+<!-- Explore Budget Years (Desktop) -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Budget Years — TaxSaathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#103158',
+        'secondary': '#244F78',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E9F1FF',
+        'on-secondary-container': '#003257',
+        'accent': '#E99A35',
+        'on-accent': '#2B1700',
+        'accent-container': '#FFEEDF',
+        'on-accent-container': '#482900',
+        'accent-text': '#885200',
+        'background': '#F7F5EF',
+        'on-background': '#1B1C18',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1C18',
+        'surface-subtle': '#F3F1EB',
+        'on-surface-subtle': '#474743',
+        'surface-muted': '#E4E2DD',
+        'on-surface-muted': '#30312D',
+        'outline': '#787772',
+        'outline-variant': '#E4E2DD',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#AA6800',
+        'on-warning': '#060606',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#482900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="w-64 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-4 flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1">
+          <a href="#" class="flex items-center gap-2.5 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcWLO1QDcdbKcsJnQg8eIL60mawIRlkiDVSFi84tv4scwRPaKI2spcpqu0gP2wnwXUG6CT9zfpId7YKeoeMOdcFyLZC4QfNVm8rXF6-3j9yjp8YD0QwLh5pCJ0rBGHhH-v-0NgBsieS55w2hMNe8znd5LvU7pcT3OctNX_r7D5a3_vNdVe0blDc53-CFnMHMeepwKihWIjrKwwHMCGiykaH0t7BHQAHAt6p__XM7jPehle0EJ07-WGXYw" alt="TaxSaathi" class="h-8 w-auto object-contain">
+          </a>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="sidebar-toggle" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-1">
+          <a href="../ask-taxsaathi-desktop/AskTaxSaathiDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Ask TaxSaathi</span>
+          </a>
+          <a href="../explore-years-desktop/ExploreBudgetYearsDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Explore Budget Years</span>
+          </a>
+          <a href="../compare-changes-desktop/CompareTaxChangesDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Compare Tax Changes</span>
+          </a>
+          <a href="../explore-topics-desktop/ExploreTaxTopicsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Explore Tax Topics</span>
+          </a>
+          <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Budget Source Library</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-3">
+        <div class="sidebar-label bg-surface-subtle rounded-md p-3 flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Source grounded" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">5 Official Speeches</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Union Budgets 2021–22 to 2025–26</p>
+        </div>
+        <button type="button" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change w-full text-left">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-label text-label-md">Preferences &amp; Scope</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-surface border-b border-outline-variant px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Explore Budget Years</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+            2021–22 to 2025–26
+          </span>
+        </div>
+        <div class="flex items-center gap-2 text-on-surface-subtle">
+          <span class="material-symbols-outlined text-base text-secondary" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Paragraph-level citations · No personalised advice</span>
+        </div>
+      </header>
+
+      <main class="flex-1 px-8 py-8 max-w-6xl w-full mx-auto flex flex-col gap-8">
+        <section class="flex flex-col gap-2">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">Five Years of Union Budget Income Tax Announcements</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle max-w-prose">
+            Select any Union Budget year to read its direct-tax highlights in plain language, backed by exact speech paragraph and PDF page citations.
+          </p>
+        </section>
+
+        <!-- Five Budget Year Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <!-- 2025-26 (Active) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border-2 border-primary rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">Budget 2025–26</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-md">Latest</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Presented 1 Feb 2025 · Paras 112–134</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Zero tax up to ₹12 lakh under New Tax Regime via Section 87A rebate, revised slabs starting at ₹4 lakh, and doubled senior citizen interest TDS limit.
+              </p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">6 Key Proposals</span>
+              <a href="#year-detail" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-secondary transition-colors duration-state-change">
+                <span>Viewing Below</span>
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_downward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 2024-25 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">Budget 2024–25</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">July 2024</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Presented 23 Jul 2024 · Paras 118–138</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Standard deduction raised from ₹50,000 to ₹75,000 for New Regime salaried taxpayers; family pension deduction increased to ₹25,000.
+              </p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">5 Key Proposals</span>
+              <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface border border-outline-variant text-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+                <span>Read Summary</span>
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 2023-24 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">Budget 2023–24</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-md">Feb 2023</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Presented 1 Feb 2023 · Paras 125–146</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                New Tax Regime became the default regime; rebate limit raised to ₹7 lakh; ₹50,000 standard deduction extended to New Regime; highest surcharge cut to 25%.
+              </p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">7 Key Proposals</span>
+              <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface border border-outline-variant text-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+                <span>Read Summary</span>
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 2022-23 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">Budget 2022–23</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-md">Feb 2022</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Presented 1 Feb 2022 · Paras 98–116</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Introduced Updated Return (ITR-U) within 2 years of assessment year, 30% tax on virtual digital assets (VDA), and NPS parity for state government employees.
+              </p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">4 Key Proposals</span>
+              <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface border border-outline-variant text-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+                <span>Read Summary</span>
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 2021-22 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">Budget 2021–22</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-md">Feb 2021</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Presented 1 Feb 2021 · Paras 105–128</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Exempted senior citizens aged 75+ with only pension and interest income from filing ITR; pre-filled ITR fields introduced; PF interest above ₹2.5 lakh taxed.
+              </p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">5 Key Proposals</span>
+              <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface border border-outline-variant text-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+                <span>Read Summary</span>
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Selected Year Breakdown -->
+        <section id="year-detail" class="bg-surface border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-5">
+          <header class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-outline-variant">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Union Budget 2025–26 · Key Income-Tax Announcements</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Official Speech of Minister of Finance · Part B Direct Taxes</p>
+            </div>
+            <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface border border-outline-variant text-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">picture_as_pdf</span>
+              <span>Open 2025–26 Speech PDF</span>
+            </a>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-surface-subtle rounded-md p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Section 87A Rebate up to ₹12 Lakh</h3>
+                <span class="px-2 py-0.5 rounded bg-accent-container text-on-accent-container font-label text-label-md">Para 118 · p. 22</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Resident individuals opting for the New Tax Regime with normal income up to ₹12,00,000 pay no income tax. Salaried employees effectively pay zero tax up to ₹12,75,000 after the ₹75,000 standard deduction.
+              </p>
+            </div>
+
+            <div class="bg-surface-subtle rounded-md p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Revised New Regime Slabs</h3>
+                <span class="px-2 py-0.5 rounded bg-accent-container text-on-accent-container font-label text-label-md">Para 119 · p. 22</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                The 0% slab extends from ₹0 to ₹4,00,000, followed by 5% (₹4–8L), 10% (₹8–12L), 15% (₹12–16L), 20% (₹16–20L), 25% (₹20–24L), and 30% above ₹24,00,000.
+              </p>
+            </div>
+          </div>
+
+          <footer class="bg-surface-subtle rounded-md p-3.5 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-secondary text-lg shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+              <strong>Consult a tax professional for your situation.</strong> Budget announcements may differ from the final enacted law.
+            </p>
+          </footer>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const labels = document.querySelectorAll('.sidebar-label');
+      if (toggleBtn && sidebar && !toggleBtn.dataset.bound) {
+        toggleBtn.dataset.bound = '1';
+        toggleBtn.addEventListener('click', () => {
+          const collapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !collapsed);
+          labels.forEach(el => el.classList.toggle('hidden', collapsed));
+        });
+      }
+    })();
+
+  </script>
+
+
+</body></html>
+
+<!-- Compare Tax Changes (Desktop) -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Tax Changes — TaxSaathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#103158',
+        'secondary': '#244F78',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E9F1FF',
+        'on-secondary-container': '#003257',
+        'accent': '#E99A35',
+        'on-accent': '#2B1700',
+        'accent-container': '#FFEEDF',
+        'on-accent-container': '#482900',
+        'accent-text': '#885200',
+        'background': '#F7F5EF',
+        'on-background': '#1B1C18',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1C18',
+        'surface-subtle': '#F3F1EB',
+        'on-surface-subtle': '#474743',
+        'surface-muted': '#E4E2DD',
+        'on-surface-muted': '#30312D',
+        'outline': '#787772',
+        'outline-variant': '#E4E2DD',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#AA6800',
+        'on-warning': '#060606',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#482900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="w-64 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-4 flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1">
+          <a href="#" class="flex items-center gap-2.5 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcWLO1QDcdbKcsJnQg8eIL60mawIRlkiDVSFi84tv4scwRPaKI2spcpqu0gP2wnwXUG6CT9zfpId7YKeoeMOdcFyLZC4QfNVm8rXF6-3j9yjp8YD0QwLh5pCJ0rBGHhH-v-0NgBsieS55w2hMNe8znd5LvU7pcT3OctNX_r7D5a3_vNdVe0blDc53-CFnMHMeepwKihWIjrKwwHMCGiykaH0t7BHQAHAt6p__XM7jPehle0EJ07-WGXYw" alt="TaxSaathi" class="h-8 w-auto object-contain">
+          </a>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="sidebar-toggle" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-1">
+          <a href="../ask-taxsaathi-desktop/AskTaxSaathiDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Ask TaxSaathi</span>
+          </a>
+          <a href="../explore-years-desktop/ExploreBudgetYearsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Explore Budget Years</span>
+          </a>
+          <a href="../compare-changes-desktop/CompareTaxChangesDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Compare Tax Changes</span>
+          </a>
+          <a href="../explore-topics-desktop/ExploreTaxTopicsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Explore Tax Topics</span>
+          </a>
+          <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Budget Source Library</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-3">
+        <div class="sidebar-label bg-surface-subtle rounded-md p-3 flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Source grounded" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">5 Official Speeches</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Union Budgets 2021–22 to 2025–26</p>
+        </div>
+        <button type="button" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change w-full text-left">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-label text-label-md">Preferences &amp; Scope</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-surface border-b border-outline-variant px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Compare Tax Changes</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+            Side-by-Side History
+          </span>
+        </div>
+        <div class="flex items-center gap-2 text-on-surface-subtle">
+          <span class="material-symbols-outlined text-base text-secondary" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Paragraph-level citations · No personalised advice</span>
+        </div>
+      </header>
+
+      <main class="flex-1 px-8 py-8 max-w-6xl w-full mx-auto flex flex-col gap-8">
+        <!-- Header & Year Selector -->
+        <section class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">Historical Income Tax Comparison</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle max-w-prose">
+              Select budget years to compare key New Tax Regime and salaried deduction announcements side by side.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Select budget years">
+            <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-subtle hover:border-primary font-label text-label-md tabular-nums">2021–22</button>
+            <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-subtle hover:border-primary font-label text-label-md tabular-nums">2022–23</button>
+            <button type="button" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">2023–24</button>
+            <button type="button" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">2024–25</button>
+            <button type="button" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">2025–26</button>
+          </div>
+        </section>
+
+        <!-- Timeline Milestones -->
+        <section class="bg-surface border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-4">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Key Policy Shift Timeline</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-surface-subtle rounded-md p-4 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-secondary tabular-nums">2023–24</span>
+                <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-md">Para 127</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">New Regime Becomes Default</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Rebate raised to ₹7L and ₹50,000 standard deduction introduced in New Regime.</p>
+            </div>
+            <div class="bg-surface-subtle rounded-md p-4 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-secondary tabular-nums">2024–25</span>
+                <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-md">Para 121</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Standard Deduction ₹75,000</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Raised by ₹25,000 for salaried employees under the New Tax Regime.</p>
+            </div>
+            <div class="bg-accent-container rounded-md p-4 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-accent-container tabular-nums">2025–26</span>
+                <span class="px-2 py-0.5 rounded bg-surface text-primary font-label text-label-md">Para 118</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-accent-container">Zero Tax up to ₹12 Lakh</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-accent-container">Basic exemption raised to ₹4L and Section 87A rebate expanded to ₹12L.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Side-by-Side Comparison Table -->
+        <section data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-lg overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-5 py-3.5 text-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Tax Provision</span></th>
+                  <th scope="col" class="px-5 py-3.5 text-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Budget 2023–24</span></th>
+                  <th scope="col" class="px-5 py-3.5 text-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Budget 2024–25</span></th>
+                  <th scope="col" class="px-5 py-3.5 text-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Budget 2025–26</span></th>
+                  <th scope="col" class="px-5 py-3.5 text-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Trend</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-5 py-4"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Basic Exemption (New Regime)</span></td>
+                  <td class="px-5 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle">₹3,00,000</span></td>
+                  <td class="px-5 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle">₹3,00,000</span></td>
+                  <td class="px-5 py-4 tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">₹4,00,000</span></td>
+                  <td class="px-5 py-4">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                      <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_upward</span>
+                      <span>+₹1L</span>
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-5 py-4"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Section 87A Rebate Limit (New)</span></td>
+                  <td class="px-5 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle">₹7,00,000</span></td>
+                  <td class="px-5 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle">₹7,00,000</span></td>
+                  <td class="px-5 py-4 tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">₹12,00,000</span></td>
+                  <td class="px-5 py-4">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                      <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_upward</span>
+                      <span>+₹5L</span>
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-5 py-4"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Standard Deduction (Salaried, New)</span></td>
+                  <td class="px-5 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle">₹50,000</span></td>
+                  <td class="px-5 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle">₹75,000</span></td>
+                  <td class="px-5 py-4 tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">₹75,000</span></td>
+                  <td class="px-5 py-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Retained</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-5 py-4"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Top Surcharge Rate (New Regime)</span></td>
+                  <td class="px-5 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle">25%</span></td>
+                  <td class="px-5 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle">25%</span></td>
+                  <td class="px-5 py-4 tabular-nums"><span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">25%</span></td>
+                  <td class="px-5 py-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-md">Unchanged</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="bg-surface border border-outline-variant rounded-md p-4 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-secondary text-lg shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+            <strong>Consult a tax professional for your situation.</strong> Figures reflect announcements in the respective Union Budget speeches and may differ from the final enacted Finance Act.
+          </p>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const labels = document.querySelectorAll('.sidebar-label');
+      if (toggleBtn && sidebar && !toggleBtn.dataset.bound) {
+        toggleBtn.dataset.bound = '1';
+        toggleBtn.addEventListener('click', () => {
+          const collapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !collapsed);
+          labels.forEach(el => el.classList.toggle('hidden', collapsed));
+        });
+      }
+    })();
+
+  </script>
+
+
+</body></html>
+
+<!-- Explore Tax Topics (Desktop) -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Tax Topics — TaxSaathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#103158',
+        'secondary': '#244F78',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E9F1FF',
+        'on-secondary-container': '#003257',
+        'accent': '#E99A35',
+        'on-accent': '#2B1700',
+        'accent-container': '#FFEEDF',
+        'on-accent-container': '#482900',
+        'accent-text': '#885200',
+        'background': '#F7F5EF',
+        'on-background': '#1B1C18',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1C18',
+        'surface-subtle': '#F3F1EB',
+        'on-surface-subtle': '#474743',
+        'surface-muted': '#E4E2DD',
+        'on-surface-muted': '#30312D',
+        'outline': '#787772',
+        'outline-variant': '#E4E2DD',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#AA6800',
+        'on-warning': '#060606',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#482900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="w-64 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-4 flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1">
+          <a href="#" class="flex items-center gap-2.5 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcWLO1QDcdbKcsJnQg8eIL60mawIRlkiDVSFi84tv4scwRPaKI2spcpqu0gP2wnwXUG6CT9zfpId7YKeoeMOdcFyLZC4QfNVm8rXF6-3j9yjp8YD0QwLh5pCJ0rBGHhH-v-0NgBsieS55w2hMNe8znd5LvU7pcT3OctNX_r7D5a3_vNdVe0blDc53-CFnMHMeepwKihWIjrKwwHMCGiykaH0t7BHQAHAt6p__XM7jPehle0EJ07-WGXYw" alt="TaxSaathi" class="h-8 w-auto object-contain">
+          </a>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="sidebar-toggle" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-1">
+          <a href="../ask-taxsaathi-desktop/AskTaxSaathiDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Ask TaxSaathi</span>
+          </a>
+          <a href="../explore-years-desktop/ExploreBudgetYearsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Explore Budget Years</span>
+          </a>
+          <a href="../compare-changes-desktop/CompareTaxChangesDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Compare Tax Changes</span>
+          </a>
+          <a href="../explore-topics-desktop/ExploreTaxTopicsDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Explore Tax Topics</span>
+          </a>
+          <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Budget Source Library</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-3">
+        <div class="sidebar-label bg-surface-subtle rounded-md p-3 flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Source grounded" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">5 Official Speeches</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Union Budgets 2021–22 to 2025–26</p>
+        </div>
+        <button type="button" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change w-full text-left">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-label text-label-md">Preferences &amp; Scope</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-surface border-b border-outline-variant px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Explore Tax Topics</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+            6 Core Topics
+          </span>
+        </div>
+        <div class="flex items-center gap-2 text-on-surface-subtle">
+          <span class="material-symbols-outlined text-base text-secondary" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Paragraph-level citations · No personalised advice</span>
+        </div>
+      </header>
+
+      <main class="flex-1 px-8 py-8 max-w-6xl w-full mx-auto flex flex-col gap-8">
+        <section class="flex flex-col gap-2">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">Browse Announcements by Tax Topic</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle max-w-prose">
+            Track how a specific income-tax topic evolved across the five Union Budget speeches from 2021–22 to 2025–26.
+          </p>
+        </section>
+
+        <!-- 6 Core Tax Topic Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <a href="#topic-detail" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border-2 border-primary rounded-md p-5 shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-2">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">stacked_bar_chart</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Income Tax Slabs</h2>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-accent-container text-on-accent-container font-label text-label-md">Active</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                Slab rate brackets and thresholds revised in 2023–24, 2024–25, and 2025–26.
+              </p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">4 Budget Mentions · Viewing Below</span>
+          </a>
+
+          <a href="#topic-detail" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border border-outline-variant rounded-md p-5 hover:border-secondary hover:shadow-sm transition-colors duration-state-change flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-2">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-secondary" aria-hidden="true">shield</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Tax Exemption</h2>
+                </div>
+                <span class="material-symbols-outlined text-secondary text-lg" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                Basic exemption limits and Section 87A rebate thresholds across regimes.
+              </p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">5 Budget Mentions</span>
+          </a>
+
+          <a href="#topic-detail" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border border-outline-variant rounded-md p-5 hover:border-secondary hover:shadow-sm transition-colors duration-state-change flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-2">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-secondary" aria-hidden="true">receipt_long</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Standard Deduction</h2>
+                </div>
+                <span class="material-symbols-outlined text-secondary text-lg" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                Extension to New Regime (₹50,000 in 2023–24) and increase to ₹75,000 in 2024–25.
+              </p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">3 Budget Mentions</span>
+          </a>
+
+          <a href="#topic-detail" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border border-outline-variant rounded-md p-5 hover:border-secondary hover:shadow-sm transition-colors duration-state-change flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-2">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-secondary" aria-hidden="true">savings</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Deductions</h2>
+                </div>
+                <span class="material-symbols-outlined text-secondary text-lg" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                NPS employer contribution, family pension deduction, and leave encashment cap.
+              </p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">5 Budget Mentions</span>
+          </a>
+
+          <a href="#topic-detail" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border border-outline-variant rounded-md p-5 hover:border-secondary hover:shadow-sm transition-colors duration-state-change flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-2">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-secondary" aria-hidden="true">bolt</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">New Tax Regime</h2>
+                </div>
+                <span class="material-symbols-outlined text-secondary text-lg" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                Evolution from optional in 2021–22 to default regime with ₹12L rebate in 2025–26.
+              </p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">5 Budget Mentions</span>
+          </a>
+
+          <a href="#topic-detail" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border border-outline-variant rounded-md p-5 hover:border-secondary hover:shadow-sm transition-colors duration-state-change flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-2">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-secondary" aria-hidden="true">account_balance</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Old Tax Regime</h2>
+                </div>
+                <span class="material-symbols-outlined text-secondary text-lg" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                Retained as an explicit opt-in option alongside traditional Chapter VI-A deductions.
+              </p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">3 Budget Mentions</span>
+          </a>
+        </section>
+
+        <!-- Topic Timeline Detail -->
+        <section id="topic-detail" class="bg-surface border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-5">
+          <header class="flex items-center justify-between gap-4 pb-3 border-b border-outline-variant">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Income Tax Slabs · Across Five Budget Speeches</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Chronological announcements from 2021–22 to 2025–26</p>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-4">
+            <div class="bg-surface-subtle rounded-md p-4 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">Budget 2025–26</span>
+                <span class="px-2.5 py-0.5 rounded bg-accent-container text-on-accent-container font-label text-label-md">Para 119 · PDF p. 22</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                New Tax Regime slabs restructured to 7 brackets starting at ₹4,00,000 (0%), with 30% applying only above ₹24,00,000.
+              </p>
+            </div>
+
+            <div class="bg-surface-subtle rounded-md p-4 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">Budget 2024–25</span>
+                <span class="px-2.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-md">Para 122 · PDF p. 23</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Widened the 5% slab from ₹3–6 lakh to ₹3–7 lakh and the 10% slab to ₹7–10 lakh under the New Tax Regime.
+              </p>
+            </div>
+
+            <div class="bg-surface-subtle rounded-md p-4 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">Budget 2023–24</span>
+                <span class="px-2.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-md">Para 126 · PDF p. 24</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Reduced the number of New Tax Regime slabs from 6 to 5 and raised the tax exemption limit from ₹2.5 lakh to ₹3 lakh.
+              </p>
+            </div>
+          </div>
+
+          <footer class="bg-surface-subtle rounded-md p-3.5 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-secondary text-lg shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+              <strong>Consult a tax professional for your situation.</strong> Budget announcements may differ from the final enacted law.
+            </p>
+          </footer>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const labels = document.querySelectorAll('.sidebar-label');
+      if (toggleBtn && sidebar && !toggleBtn.dataset.bound) {
+        toggleBtn.dataset.bound = '1';
+        toggleBtn.addEventListener('click', () => {
+          const collapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !collapsed);
+          labels.forEach(el => el.classList.toggle('hidden', collapsed));
+        });
+      }
+    })();
+
+  </script>
+
+
+</body></html>
+
+<!-- Budget Source Library (Desktop) -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Source Library — TaxSaathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#103158',
+        'secondary': '#244F78',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E9F1FF',
+        'on-secondary-container': '#003257',
+        'accent': '#E99A35',
+        'on-accent': '#2B1700',
+        'accent-container': '#FFEEDF',
+        'on-accent-container': '#482900',
+        'accent-text': '#885200',
+        'background': '#F7F5EF',
+        'on-background': '#1B1C18',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1C18',
+        'surface-subtle': '#F3F1EB',
+        'on-surface-subtle': '#474743',
+        'surface-muted': '#E4E2DD',
+        'on-surface-muted': '#30312D',
+        'outline': '#787772',
+        'outline-variant': '#E4E2DD',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#AA6800',
+        'on-warning': '#060606',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#482900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="w-64 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-4 flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1">
+          <a href="#" class="flex items-center gap-2.5 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcWLO1QDcdbKcsJnQg8eIL60mawIRlkiDVSFi84tv4scwRPaKI2spcpqu0gP2wnwXUG6CT9zfpId7YKeoeMOdcFyLZC4QfNVm8rXF6-3j9yjp8YD0QwLh5pCJ0rBGHhH-v-0NgBsieS55w2hMNe8znd5LvU7pcT3OctNX_r7D5a3_vNdVe0blDc53-CFnMHMeepwKihWIjrKwwHMCGiykaH0t7BHQAHAt6p__XM7jPehle0EJ07-WGXYw" alt="TaxSaathi" class="h-8 w-auto object-contain">
+          </a>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="sidebar-toggle" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-1">
+          <a href="../ask-taxsaathi-desktop/AskTaxSaathiDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Ask TaxSaathi</span>
+          </a>
+          <a href="../explore-years-desktop/ExploreBudgetYearsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Explore Budget Years</span>
+          </a>
+          <a href="../compare-changes-desktop/CompareTaxChangesDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Compare Tax Changes</span>
+          </a>
+          <a href="../explore-topics-desktop/ExploreTaxTopicsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Explore Tax Topics</span>
+          </a>
+          <a href="../source-library-desktop/BudgetSourceLibraryDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Budget Source Library</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-3">
+        <div class="sidebar-label bg-surface-subtle rounded-md p-3 flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Source grounded" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">5 Official Speeches</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Union Budgets 2021–22 to 2025–26</p>
+        </div>
+        <button type="button" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change ease-state-change w-full text-left">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-label text-label-md">Preferences &amp; Scope</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-surface border-b border-outline-variant px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Budget Source Library</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+            5 Official Speech PDFs
+          </span>
+        </div>
+        <div class="flex items-center gap-2 text-on-surface-subtle">
+          <span class="material-symbols-outlined text-base text-secondary" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Primary Ministry of Finance Sources</span>
+        </div>
+      </header>
+
+      <main class="flex-1 px-8 py-8 max-w-6xl w-full mx-auto flex flex-col gap-8">
+        <section class="flex flex-col gap-2">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">Official Union Budget Speech PDFs</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle max-w-prose">
+            Every TaxSaathi answer is grounded exclusively in these five official Union Budget speeches. Inspect paragraph references and preview source excerpts below.
+          </p>
+        </section>
+
+        <!-- Two-Column Layout: 5 PDF Cards + Inline Excerpt Preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: 5 Official PDF Cards -->
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border-2 border-primary rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text tabular-nums">Union Budget 2025–26</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Budget 2025–26: Speech of Nirmala Sitharaman, Minister of Finance</h2>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-md shrink-0">Previewing</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                Delivered 1 February 2025 · 38 Pages · Direct Tax Proposals: Part B, Paras 112–134 (PDF pp. 21–25)
+              </p>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">Key Paras: 118, 119, 122</span>
+                <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">picture_as_pdf</span>
+                  <span>Preview PDF</span>
+                </button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-secondary tabular-nums">Union Budget 2024–25</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Budget 2024–25: Speech of Nirmala Sitharaman, Minister of Finance</h2>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md shrink-0">Official PDF</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                Delivered 23 July 2024 · 40 Pages · Direct Tax Proposals: Part B, Paras 118–138 (PDF pp. 22–26)
+              </p>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">Key Paras: 121, 122, 125</span>
+                <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-surface border border-outline-variant text-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">picture_as_pdf</span>
+                  <span>Preview PDF</span>
+                </button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-secondary tabular-nums">Union Budget 2023–24</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Budget 2023–24: Speech of Nirmala Sitharaman, Minister of Finance</h2>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md shrink-0">Official PDF</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                Delivered 1 February 2023 · 42 Pages · Direct Tax Proposals: Part B, Paras 125–146 (PDF pp. 24–28)
+              </p>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">Key Paras: 126, 127, 130</span>
+                <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-surface border border-outline-variant text-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">picture_as_pdf</span>
+                  <span>Preview PDF</span>
+                </button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-secondary tabular-nums">Union Budget 2022–23</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Budget 2022–23: Speech of Nirmala Sitharaman, Minister of Finance</h2>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md shrink-0">Official PDF</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                Delivered 1 February 2022 · 36 Pages · Direct Tax Proposals: Part B, Paras 98–116 (PDF pp. 19–23)
+              </p>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">Key Paras: 99, 104, 110</span>
+                <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-surface border border-outline-variant text-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">picture_as_pdf</span>
+                  <span>Preview PDF</span>
+                </button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-secondary tabular-nums">Union Budget 2021–22</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Budget 2021–22: Speech of Nirmala Sitharaman, Minister of Finance</h2>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md shrink-0">Official PDF</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                Delivered 1 February 2021 · 39 Pages · Direct Tax Proposals: Part B, Paras 105–128 (PDF pp. 20–25)
+              </p>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">Key Paras: 106, 112, 115</span>
+                <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-surface border border-outline-variant text-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">picture_as_pdf</span>
+                  <span>Preview PDF</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Right: Source Paragraph Preview Panel -->
+          <aside class="lg:col-span-5 bg-surface border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-5 sticky top-6">
+            <header class="flex items-center justify-between gap-3 pb-3 border-b border-outline-variant">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Speech Excerpt Preview</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Budget 2025–26 · PDF Page 22</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded bg-accent-container text-on-accent-container font-label text-label-md">Para 118–119</span>
+            </header>
+
+            <div class="bg-surface-subtle rounded-md p-4 flex flex-col gap-3">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                <strong>118.</strong> &#34;I am now happy to announce that there will be no income tax payable up to income of ₹12 lakh (i.e. average income of ₹1 lakh per month other than special rate income such as capital gains) under the new regime. This limit will be ₹12.75 lakh for salaried tax payers, due to standard deduction of ₹75,000.&#34;
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                <strong>119.</strong> &#34;Slabs and rates are being changed across the board to benefit all tax-payers. The new structure will substantially reduce the taxes of the middle class and leave more money in their hands, boosting household consumption, savings and investment.&#34;
+              </p>
+            </div>
+
+            <footer class="bg-surface-subtle rounded-md p-3.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-secondary text-lg shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                <strong>Consult a tax professional for your situation.</strong> Budget announcements may differ from the final enacted law.
+              </p>
+            </footer>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const labels = document.querySelectorAll('.sidebar-label');
+      if (toggleBtn && sidebar && !toggleBtn.dataset.bound) {
+        toggleBtn.dataset.bound = '1';
+        toggleBtn.addEventListener('click', () => {
+          const collapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !collapsed);
+          labels.forEach(el => el.classList.toggle('hidden', collapsed));
+        });
+      }
+    })();
+
+    // Phase 7.3: Minimal Vanilla JS Backend Integration (Preserving Stitch UI)
+    (function () {
+      let sessionContext = {};
+      const chatInput = document.querySelector('input[type="text"], textarea');
+      const chatForm = chatInput ? chatInput.closest('form') : null;
+
+      async function askTaxSaathi(queryText) {
+        if (!queryText || !queryText.trim()) return;
+        const container = document.querySelector('main');
+        let resultBox = document.getElementById('taxsaathi-live-response');
+        if (!resultBox && container) {
+          resultBox = document.createElement('section');
+          resultBox.id = 'taxsaathi-live-response';
+          resultBox.className = 'bg-surface border border-outline-variant rounded-lg p-6 shadow-sm my-4';
+          container.prepend(resultBox);
+        }
+        if (resultBox) {
+          resultBox.innerHTML = '<p class="font-body text-body-md text-on-surface-subtle">Searching Union Budget speeches...</p>';
+        }
+        try {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: queryText, session_context: sessionContext })
+          });
+          const data = await res.json();
+          if (data.sources && data.sources.length > 0) {
+            sessionContext.last_tax_category = data.sources[0].tax_category;
+            sessionContext.last_budget_year = data.sources[0].budget_year;
+          }
+          const sourcesHtml = (data.sources || []).map(s =>
+            `<li class="text-body-sm text-on-surface-subtle">Budget ${s.budget_year}, Paragraph ${s.paragraph_number}, Page ${s.pdf_page_number} (${s.source_filename})</li>`
+          ).join('');
+          if (resultBox) {
+            resultBox.innerHTML = `
+              <div class="font-body text-body-md text-on-surface whitespace-pre-wrap">${(data.answer || '').replace(/</g, '&lt;')}</div>
+              ${sourcesHtml ? `<details class="mt-4 pt-3 border-t border-outline-variant"><summary class="font-label text-label-md text-primary cursor-pointer">Sources (${data.sources.length})</summary><ul class="mt-2 list-disc pl-5 space-y-1">${sourcesHtml}</ul></details>` : ''}
+            `;
+          }
+        } catch (err) {
+          if (resultBox) {
+            resultBox.innerHTML = '<p class="font-body text-body-md text-error">Unable to reach TaxSaathi backend. Please try again.</p>';
+          }
+        }
+      }
+
+      if (chatForm && chatInput) {
+        chatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          askTaxSaathi(chatInput.value);
+        });
+      }
+
+      // Wire PDF Preview buttons in Budget Source Library
+      const pdfMap = {
+        '2025–26': 'bs2025_26.pdf',
+        '2024–25': 'bs2024_25.pdf',
+        '2023–24': 'bs2023_24.pdf',
+        '2022–23': 'bs202223.pdf',
+        '2021–22': 'bs202122.pdf'
+      };
+      document.querySelectorAll('article').forEach(card => {
+        const btn = card.querySelector('button');
+        if (btn && btn.textContent.includes('Preview PDF')) {
+          btn.addEventListener('click', () => {
+            const text = card.textContent || '';
+            const match = Object.keys(pdfMap).find(y => text.includes(y));
+            if (match) window.open('/api/pdfs/' + pdfMap[match], '_blank');
+          });
+        }
+      });
+
+      // Preload announcements count for navigation views
+      fetch('/api/announcements').catch(() => {});
+    })();
+  </script>
+
+
+</body></html>
