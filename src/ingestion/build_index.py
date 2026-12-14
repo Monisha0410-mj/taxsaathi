@@ -89,7 +89,7 @@ def verify_and_test_query() -> None:
         doc = results["documents"][0][i][:180].replace("\n", " ")
         print(
             f"  {i+1}. [Score: {similarity}] Budget {meta['budget_year']}, "
-            f"Para {meta['paragraph_number']}, Page {meta['pdf_page_number']} "
+            f"{meta['reference']}, Page {meta['pdf_page_number']} "
             f"({meta['source_filename']} | {meta['tax_category']})\n"
             f"     \"{doc}...\""
         )

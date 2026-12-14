@@ -14,7 +14,10 @@ def test_serve_ui_and_health():
     r_ui = client.get("/")
     assert r_ui.status_code == 200
     assert "Ask TaxSaathi" in r_ui.text
-    assert r_ui.text.count("Phase 7.3: Minimal Vanilla JS Backend Integration") == 1
+    assert r_ui.text.count("<!DOCTYPE html>") == 1
+    for view in ["ask", "years", "compare", "topics", "library"]:
+        assert f'data-view="{view}"' in r_ui.text
+    assert client.get("/static/app.js").status_code == 200
 
     r_health = client.get("/health")
     assert r_health.status_code == 200
@@ -24,15 +27,15 @@ def test_serve_ui_and_health():
 def test_announcements_filters():
     r_all = client.get("/api/announcements")
     assert r_all.status_code == 200
-    assert r_all.json()["count"] == 159
+    assert r_all.json()["count"] == 321
 
     r_25 = client.get("/api/announcements?budget_year=2025-26")
     assert r_25.status_code == 200
-    assert r_25.json()["count"] == 48
+    assert r_25.json()["count"] == 77
 
     r_slabs = client.get("/api/announcements?tax_category=slabs")
     assert r_slabs.status_code == 200
-    assert r_slabs.json()["count"] == 12
+    assert r_slabs.json()["count"] == 7
 
 
 def test_pdf_previews_allowlist():

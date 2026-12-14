@@ -14,6 +14,7 @@ CHROMA_DIR = BASE_DIR / "data" / "Chroma"
 EXPECTED_YEARS = {"2021-22", "2022-23", "2023-24", "2024-25", "2025-26"}
 REQUIRED_META_KEYS = {
     "chunk_id",
+    "reference",
     "budget_year",
     "paragraph_number",
     "pdf_page_number",
@@ -25,7 +26,7 @@ REQUIRED_META_KEYS = {
 
 def test_structured_csv_covers_all_five_years():
     df = pd.read_csv(CSV_PATH)
-    assert len(df) == 159
+    assert len(df) == 321
     assert set(df["budget_year"].unique()) == EXPECTED_YEARS
     for col in ["budget_year", "tax_category", "announcement", "paragraph_number", "pdf_page_number", "source_filename"]:
         assert col in df.columns
@@ -35,7 +36,7 @@ def test_structured_csv_covers_all_five_years():
 def test_processed_chunks_schema_and_count():
     with open(CHUNKS_PATH, "r", encoding="utf-8") as f:
         chunks = json.load(f)
-    assert len(chunks) == 249
+    assert len(chunks) == 322
     for ch in chunks:
         assert ch.get("text", "").strip() != ""
         meta = ch.get("metadata", {})
@@ -47,4 +48,4 @@ def test_processed_chunks_schema_and_count():
 def test_chromadb_reopens_with_matching_count():
     client = chromadb.PersistentClient(path=str(CHROMA_DIR))
     col = client.get_collection(name="taxsaathi_budgets")
-    assert col.count() == 249
+    assert col.count() == 322

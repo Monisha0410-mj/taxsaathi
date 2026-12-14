@@ -15,6 +15,7 @@ OVERLAP_SENTENCES = 2
 
 REQUIRED_METADATA_KEYS = {
     "chunk_id",
+    "reference",
     "budget_year",
     "paragraph_number",
     "pdf_page_number",
@@ -77,8 +78,9 @@ def build_chunks(csv_path: Path) -> list[dict[str, Any]]:
         limits = str(row["values_and_limits"])
         text = str(row["announcement"]).strip()
 
+        reference = str(row["reference"])
         eligibility = f"Regime: {regime} | Key values/limits: {limits}"
-        header = f"[Budget {budget_year} | {tax_cat} | Para {para_num}]"
+        header = f"[Budget {budget_year} | {tax_cat} | {reference}]"
 
         words = text.split()
         if len(words) <= 300:
@@ -95,6 +97,7 @@ def build_chunks(csv_path: Path) -> list[dict[str, Any]]:
                         "chunk_id": chunk_id,
                         "budget_year": budget_year,
                         "paragraph_number": para_num,
+                        "reference": reference,
                         "pdf_page_number": page_num,
                         "source_filename": source_file,
                         "tax_category": tax_cat,
