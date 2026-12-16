@@ -131,6 +131,17 @@ def valid_full_name(name: str) -> str:
     return name
 
 
+def valid_mobile(mobile: str) -> str:
+    """Optional. Returns the ten digits of an Indian mobile number, or "" when left empty. Not verified."""
+    number = re.sub(r"[\s()-]", "", mobile)
+    if not number:
+        return ""
+    match = re.fullmatch(r"(?:\+91|91|0)?([6-9][0-9]{9})", number)
+    if not match:
+        raise fail("Enter a 10-digit Indian mobile number, or leave it empty.")
+    return match[1]
+
+
 def valid_username(username: str) -> str:
     username = username.strip()
     if not USERNAME_RE.fullmatch(username):
@@ -184,15 +195,14 @@ def require_user(request: Request) -> dict[str, Any]:
     raise fail("Please log in to continue.", 401)
 
 
-def create_user(full_name: str, username: str, password: str) -> int | None:
+def create_user(full_name: str, username: str, password: str, mobile: str = "") -> int | None:
     """The new account's id, or None if the username is taken (in any letter case)."""
     password_hash = hash_password(password)
     try:
         with database() as db:
-            # "phone" is a column from when accounts had a mobile number; new accounts leave it empty.
             return db.execute(
-                "INSERT INTO users (username, phone, password_hash, created_at, full_name) VALUES (?, '', ?, ?, ?)",
-                (username, password_hash, time.time(), full_name),
+                "INSERT INTO users (username, phone, password_hash, created_at, full_name) VALUES (?, ?, ?, ?, ?)",
+                (username, mobile, password_hash, time.time(), full_name),
             ).lastrowid
     except sqlite3.IntegrityError:
         return None
@@ -204,6 +214,7 @@ class RegisterRequest(BaseModel):
     username: str = Field(max_length=30)
     password: str = Field(max_length=128)
     confirm_password: str = Field(max_length=128)
+    mobile: str = Field(default="", max_length=20)
 
 
 class LoginRequest(BaseModel):
@@ -213,6 +224,7 @@ class LoginRequest(BaseModel):
 
 class ProfileUpdate(BaseModel):
     full_name: str = Field(max_length=80)
+    mobile: str | None = Field(default=None, max_length=20)  # None: leave it as it is
 
 
 class PasswordChange(BaseModel):
@@ -239,8 +251,9 @@ def register(payload: RegisterRequest, request: Request, response: Response) -> 
     full_name = valid_full_name(payload.full_name)
     username = valid_username(payload.username)
     password = valid_password(payload.password, payload.confirm_password, username)
+    mobile = valid_mobile(payload.mobile)
     limit(f"register:{client_ip(request)}", 10, 3600, "Too many sign-up attempts. Please try again later.")
-    user_id = create_user(full_name, username, password)
+    user_id = create_user(full_name, username, password, mobile)
     if user_id is None:
         raise fail("That username is already taken.", 409)
     start_session(request, response, user_id)
@@ -292,12 +305,16 @@ def profile(request: Request, response: Response) -> dict[str, str]:
 
 @router.patch("/profile")
 def update_profile(payload: ProfileUpdate, request: Request) -> dict[str, str]:
-    """Only the full name can be changed; the username and mobile number are fixed."""
+    """The full name and mobile number can be changed; the username is fixed."""
     user = require_user(request)
     full_name = valid_full_name(payload.full_name)
+    mobile = None if payload.mobile is None else valid_mobile(payload.mobile)
     with database() as db:
         db.execute("UPDATE users SET full_name = ? WHERE id = ?", (full_name, user["id"]))
-    return {"username": user["username"], "full_name": full_name}
+        if mobile is not None:
+            db.execute("UPDATE users SET phone = ?, phone_verified = 0 WHERE id = ?", (mobile, user["id"]))
+        mobile = db.execute("SELECT phone FROM users WHERE id = ?", (user["id"],)).fetchone()["phone"]
+    return {"username": user["username"], "full_name": full_name, "mobile": mobile}
 
 
 @router.post("/password/change")

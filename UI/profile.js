@@ -3,6 +3,7 @@
   const nameForm = $('#name-form');
   const passwordForm = $('#password-form');
   let savedName = '';
+  let savedMobile = '';
 
   const say = (id, text, kind) => {
     const line = $(id);
@@ -46,9 +47,7 @@
       nameForm.elements.full_name.value = person.full_name;
       $('#profile-username').textContent = person.username;
       passwordForm.elements.username.value = person.username; // for password managers
-      const mobile = $('#profile-mobile');
-      mobile.textContent = person.mobile || 'Not added';
-      mobile.classList.toggle('empty', !person.mobile);
+      savedMobile = nameForm.elements.mobile.value = person.mobile;
       edit(false);
     } catch (error) {
       say('#profile-message', error.message, 'error');
@@ -58,13 +57,14 @@
   function edit(on) {
     const input = nameForm.elements.full_name;
     input.readOnly = !on;
+    nameForm.elements.mobile.readOnly = !on;
     $('#name-edit').hidden = on;
     $('#name-actions').hidden = !on;
     if (on) { input.focus(); input.select(); }
   }
 
   $('#name-edit').addEventListener('click', () => { say('#name-message', ''); edit(true); });
-  $('#name-cancel').addEventListener('click', () => { nameForm.elements.full_name.value = savedName; say('#name-message', ''); edit(false); });
+  $('#name-cancel').addEventListener('click', () => { nameForm.elements.full_name.value = savedName; nameForm.elements.mobile.value = savedMobile; say('#name-message', ''); edit(false); });
 
   nameForm.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -73,11 +73,12 @@
     if (full_name.length < 2) { say('#name-message', 'Enter your full name using letters only.', 'error'); return; }
     say('#name-message', 'Please wait…');
     try {
-      const person = await request('/api/auth/profile', 'PATCH', { full_name });
+      const person = await request('/api/auth/profile', 'PATCH', { full_name, mobile: nameForm.elements.mobile.value });
       show(person);
       nameForm.elements.full_name.value = person.full_name;
+      savedMobile = nameForm.elements.mobile.value = person.mobile;
       edit(false);
-      say('#name-message', 'Your name has been saved.', 'success');
+      say('#name-message', 'Your changes have been saved.', 'success');
     } catch (error) {
       say('#name-message', error.message, 'error');
     }
