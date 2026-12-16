@@ -516,10 +516,6 @@ function renderLibrary() {
 
 /* ---------- Light and dark ---------- */
 const THEME_KEY = 'taxsaathi-theme';
-const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-const savedTheme = () => {
-  try { return localStorage.getItem(THEME_KEY); } catch (error) { return null; }
-};
 
 function paintTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -607,8 +603,6 @@ $$('[data-theme-choice]').forEach((button) => button.addEventListener('click', (
   try { localStorage.setItem(THEME_KEY, button.dataset.themeChoice); } catch (error) { /* storage blocked */ }
   changeTheme(button.dataset.themeChoice);
 }));
-// Until the visitor picks a theme, follow the operating system.
-systemDark.addEventListener('change', (event) => { if (!savedTheme()) changeTheme(event.matches ? 'dark' : 'light'); });
 
 setTimeout(() => document.body.classList.remove('booting'), 2400);
 loadAnnouncements();
