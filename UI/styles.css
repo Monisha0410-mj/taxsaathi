@@ -41,8 +41,11 @@
   --shadow-lift: 0 2px 4px rgba(23, 54, 93, 0.06), 0 22px 44px -18px rgba(23, 54, 93, 0.34);
 }
 
+/* Samsung Internet looks for this query before deciding to darken a page. It changes nothing by design. */
+@media (prefers-color-scheme: dark) { :root[data-theme='light'] { color-scheme: only light; } }
+
 :root[data-theme='dark'] {
-  color-scheme: dark;
+  color-scheme: only dark;
   --bg: #0A182B;
   --ink: #E9E7E0;
   --heading: #F7F5EF;
