@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 COOKIE = "taxsaathi_session"
-SESSION_SECONDS = 7 * 24 * 3600
+SESSION_SECONDS = 400 * 24 * 3600  # the longest browsers keep a cookie; renewed at every visit, so only logout ends it
 BCRYPT_ROUNDS = 12
 USERNAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9_.]{2,29}")
 
@@ -160,6 +160,10 @@ def start_session(request: Request, response: Response, user_id: int) -> None:
     with database() as db:
         db.execute("DELETE FROM sessions WHERE expires_at < ?", (time.time(),))
         db.execute("INSERT INTO sessions VALUES (?, ?, ?)", (token_hash(token), user_id, time.time() + SESSION_SECONDS))
+    send_cookie(request, response, token)
+
+
+def send_cookie(request: Request, response: Response, token: str) -> None:
     secure = request.url.scheme == "https" or request.headers.get("x-forwarded-proto") == "https"
     response.set_cookie(COOKIE, token, max_age=SESSION_SECONDS, httponly=True, samesite="lax", secure=secure, path="/")
     response.headers["Cache-Control"] = "no-store"
@@ -222,6 +226,10 @@ class PasswordChange(BaseModel):
 def me(request: Request, response: Response) -> dict[str, str]:
     response.headers["Cache-Control"] = "no-store"
     user = require_user(request)
+    token = request.cookies[COOKIE]
+    with database() as db:  # opening TaxSaathi starts the period again
+        db.execute("UPDATE sessions SET expires_at = ? WHERE token_hash = ?", (time.time() + SESSION_SECONDS, token_hash(token)))
+    send_cookie(request, response, token)
     return {"username": user["username"], "full_name": user["full_name"]}
 
 
