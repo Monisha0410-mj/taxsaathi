@@ -5,17 +5,17 @@ import hmac
 import os
 import re
 import secrets
-import sqlite3
 import time
-from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 from urllib.parse import urlsplit
 
 import bcrypt
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
+
+from src.api.storage import IntegrityError, database, is_postgres  # noqa: F401  (database is used by the other API modules)
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 COOKIE = "taxsaathi_session"
@@ -26,53 +26,14 @@ USERNAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9_.]{2,29}")
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
-# ---------- Storage ----------
-def database_path() -> Path:
-    return Path(os.getenv("TAXSAATHI_AUTH_DB") or BASE_DIR / "data" / "auth" / "users.db")
-
-
-@contextmanager
-def database() -> Iterator[sqlite3.Connection]:
-    path = database_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    connection = sqlite3.connect(path, timeout=10)
-    connection.row_factory = sqlite3.Row
-    try:
-        connection.execute("PRAGMA foreign_keys = ON")
-        connection.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS users (
-                id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE COLLATE NOCASE, phone TEXT NOT NULL,
-                phone_verified INTEGER NOT NULL DEFAULT 0, password_hash TEXT NOT NULL, created_at REAL NOT NULL);
-            CREATE UNIQUE INDEX IF NOT EXISTS verified_phone ON users(phone) WHERE phone_verified = 1;
-            CREATE TABLE IF NOT EXISTS sessions (
-                token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires_at REAL NOT NULL);
-            CREATE TABLE IF NOT EXISTS attempts (key TEXT NOT NULL, at REAL NOT NULL);
-            CREATE TABLE IF NOT EXISTS conversations (
-                id TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, title TEXT NOT NULL,
-                created_at REAL NOT NULL, updated_at REAL NOT NULL);
-            CREATE INDEX IF NOT EXISTS conversations_by_user ON conversations(user_id, updated_at);
-            CREATE TABLE IF NOT EXISTS messages (
-                id INTEGER PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
-                question TEXT NOT NULL, answer TEXT NOT NULL, status TEXT NOT NULL, sources TEXT NOT NULL,
-                topic TEXT NOT NULL, created_at REAL NOT NULL);
-            CREATE INDEX IF NOT EXISTS messages_by_conversation ON messages(conversation_id, id);
-            """
-        )
-        columns = {row["name"] for row in connection.execute("PRAGMA table_info(users)")}
-        if "full_name" not in columns:  # accounts made before full names were collected
-            connection.execute("ALTER TABLE users ADD COLUMN full_name TEXT NOT NULL DEFAULT ''")
-        with connection:
-            yield connection
-    finally:
-        connection.close()
-
-
 def limit(key: str, allowed: int, window: int, message: str) -> None:
     """Count this attempt and refuse it if there have been too many recently."""
     now = time.time()
     with database() as db:
-        db.execute("BEGIN IMMEDIATE")
+        if is_postgres():  # one attempt at a time per key
+            db.execute("SELECT pg_advisory_xact_lock(hashtext(?))", (key,))
+        else:
+            db.execute("BEGIN IMMEDIATE")
         db.execute("DELETE FROM attempts WHERE at < ?", (now - 24 * 3600,))
         used = db.execute("SELECT COUNT(*) FROM attempts WHERE key = ? AND at > ?", (key, now - window)).fetchone()[0]
         if used < allowed:
@@ -200,11 +161,13 @@ def create_user(full_name: str, username: str, password: str, mobile: str = "") 
     password_hash = hash_password(password)
     try:
         with database() as db:
-            return db.execute(
-                "INSERT INTO users (username, phone, password_hash, created_at, full_name) VALUES (?, ?, ?, ?, ?)",
+            cursor = db.execute(
+                "INSERT INTO users (username, phone, password_hash, created_at, full_name) VALUES (?, ?, ?, ?, ?)"
+                + (" RETURNING id" if is_postgres() else ""),
                 (username, mobile, password_hash, time.time(), full_name),
-            ).lastrowid
-    except sqlite3.IntegrityError:
+            )
+            return cursor.fetchone()["id"] if is_postgres() else cursor.lastrowid
+    except IntegrityError:
         return None
 
 
@@ -271,7 +234,7 @@ def login(payload: LoginRequest, request: Request, response: Response) -> dict[s
     limit(keys[1], 30, 900, locked)
 
     with database() as db:
-        row = db.execute("SELECT id, username, full_name, password_hash FROM users WHERE username = ?", (username,)).fetchone()
+        row = db.execute("SELECT id, username, full_name, password_hash FROM users WHERE lower(username) = lower(?)", (username,)).fetchone()
     correct = verify_password(payload.password, row["password_hash"] if row else DUMMY_HASH)
     if not row or not correct:
         raise fail("Wrong username or password.", 401)

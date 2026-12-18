@@ -6,7 +6,6 @@ A conversation that is not yours answers exactly like one that does not exist.
 
 import json
 import secrets
-import sqlite3
 import time
 from typing import Any
 
@@ -14,6 +13,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import BaseModel, Field
 
 from src.api.auth import database, require_user
+from src.api.storage import DatabaseError
 
 TITLE_CHARS = 80
 LIST_LIMIT = 300
@@ -54,7 +54,7 @@ def save(user_id: int, conversation_id: str | None, question: str, result: dict[
                  json.dumps(result.get("sources", []), default=str), result.get("topic") or "", now),
             )
             db.execute("UPDATE conversations SET updated_at = ? WHERE id = ?", (now, conversation_id))
-    except sqlite3.Error as error:
+    except DatabaseError as error:
         print(f"History not saved: {type(error).__name__}")  # an answer must still reach the person
         return None
     return conversation_id
@@ -75,8 +75,8 @@ def list_conversations(q: str = Query(default="", max_length=100), user: dict = 
     params: list[Any] = [user["id"]]
     if q.strip():
         pattern = "%" + q.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-        sql += (" AND (title LIKE ? ESCAPE '\\' OR EXISTS (SELECT 1 FROM messages m "
-                "WHERE m.conversation_id = c.id AND m.question LIKE ? ESCAPE '\\'))")
+        sql += (" AND (lower(title) LIKE lower(?) ESCAPE '\\' OR EXISTS (SELECT 1 FROM messages m "
+                "WHERE m.conversation_id = c.id AND lower(m.question) LIKE lower(?) ESCAPE '\\'))")
         params += [pattern, pattern]
     with database() as db:
         rows = db.execute(f"{sql} ORDER BY updated_at DESC LIMIT {LIST_LIMIT}", params).fetchall()
