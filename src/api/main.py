@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src.api import history, speech
+from src.api.storage import is_postgres
 from src.api.auth import block_cross_site_requests, require_user, router as auth_router
 from src.ingestion.extract_and_clean import BUDGET_PDFS
 from src.retrieval.guardrails import run_guarded_pipeline
@@ -52,8 +53,8 @@ def serve_ui() -> FileResponse:
 
 @app.get("/health")
 def health_check() -> dict[str, str]:
-    """Health check endpoint for Render."""
-    return {"status": "ok"}
+    """Health check endpoint for Render. "storage" says whether accounts survive a restart."""
+    return {"status": "ok", "storage": "permanent" if is_postgres() else "temporary"}
 
 
 @app.post("/api/chat")
