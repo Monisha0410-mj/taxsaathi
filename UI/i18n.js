@@ -273,6 +273,14 @@
     select.addEventListener('change', () => setLanguage(select.value));
   });
 
+  // More wording can be registered by other scripts (the calculator keeps its own list).
+  window.addTranslations = (more) => {
+    Object.assign(T, more);
+    Object.keys(more).filter((key) => key.includes('{0}')).forEach((key) => patterns.push([
+      key, new RegExp(`^${key.split('{0}').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+)')}$`),
+    ]));
+    setLanguage(current);
+  };
   window.t = t;
   window.currentLanguage = () => current;
   setLanguage(current);

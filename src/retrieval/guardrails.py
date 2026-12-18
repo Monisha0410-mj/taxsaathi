@@ -6,6 +6,7 @@ from typing import Any
 from src.retrieval.conversation import FIGURES, clean_history, previous_topic, understand
 from src.retrieval.generator import CONSULT_DISCLAIMER, PROPOSAL_NOTICE, generate_answer, notices
 from src.retrieval.languages import message, normalise
+from src.retrieval import tax_chat
 from src.retrieval.retriever import VALID_YEARS, TaxSaathiRetriever
 from src.retrieval.translate import translate
 from src.retrieval.safety import (
@@ -104,8 +105,8 @@ def personal_refusal(text: str, language: str = "en") -> str:
     return f"{text}\n\n{proposal}\n{consult}"
 
 
-def check_safety(query: str) -> dict[str, Any]:
-    """Hard limits that never depend on the model's judgement."""
+def check_safety(query: str, allow_personal: bool = False) -> dict[str, Any]:
+    """Hard limits that never depend on the model's judgement. ``allow_personal`` lets a request for the person's own tax through to the calculator."""
     q = query.strip()
     if not q:
         return {"allowed": False, "reason": "empty", "message": "Type your question and I'll explain it in easy words 😊"}
@@ -116,7 +117,7 @@ def check_safety(query: str) -> dict[str, Any]:
     q_lower = q.lower()
     if any(re.search(pattern, q_lower) for pattern in INJECTION_PATTERNS):
         return {"allowed": False, "reason": "prompt_injection", "message": INJECTION_MESSAGE}
-    if any(re.search(pattern, q_lower) for pattern in PERSONAL_CALC_PATTERNS):
+    if not allow_personal and any(re.search(pattern, q_lower) for pattern in PERSONAL_CALC_PATTERNS):
         return {"allowed": False, "reason": "personal_tax_calc_or_advice", "message": personal_refusal(PERSONAL_MESSAGE)}
     return {"allowed": True, "reason": "ok", "message": ""}
 
@@ -206,7 +207,13 @@ def run_guarded_pipeline(
 ) -> dict[str, Any]:
     """Safety limits -> understand the message -> retrieval and generation -> output review."""
     language = normalise(language)
-    safety = check_safety(query)
+    safety = check_safety(query, allow_personal=True)
+    if safety["allowed"]:
+        personal_hit = not check_safety(query)["allowed"]
+        calculation = tax_chat.respond(query, session_context, language, personal_hit)
+        if calculation:  # the Python tax engine worked it out; the model only explains
+            return calculation
+        safety = check_safety(query)
     if not safety["allowed"]:
         reason = safety["reason"]
         if reason == "self_harm":

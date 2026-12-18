@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from src.api import history, speech
+from src.api import history, speech, tax
 from src.api.storage import is_postgres
 from src.api.auth import block_cross_site_requests, require_user, router as auth_router
 from src.ingestion.extract_and_clean import BUDGET_PDFS
@@ -27,6 +27,7 @@ app = FastAPI(title="TaxSaathi API", version="1.0.0")
 app.include_router(auth_router)
 app.include_router(history.router)
 app.include_router(speech.router)
+app.include_router(tax.router)
 app.middleware("http")(block_cross_site_requests)
 SIGNED_IN = [Depends(require_user)]
 app.mount("/static", StaticFiles(directory=BASE_DIR / "UI"), name="static")
@@ -66,7 +67,8 @@ def chat_endpoint(payload: ChatRequest, user: dict[str, Any] = Depends(require_u
         session_context=payload.session_context,
         language=payload.language,
     )
-    conversation_id = history.save(user["id"], payload.conversation_id, payload.query, result)
+    # Salary and deduction figures are not stored: a calculation is never written to the history.
+    conversation_id = None if result.get("private") else history.save(user["id"], payload.conversation_id, payload.query, result)
     if conversation_id:
         result["conversation_id"] = conversation_id
     return result

@@ -81,6 +81,7 @@ const TITLES = {
   topics: 'Explore Tax Topics',
   library: 'Budget Source Library',
   tutorials: 'Watch Tutorial',
+  calculator: 'Income Tax Calculator',
   profile: 'Profile & Settings',
 };
 
@@ -280,10 +281,15 @@ function renderAnswer(reply, data) {
   reply.innerHTML = `<div class="answer">${html}</div>
     <div class="reply-actions">
       <button type="button" class="chip" data-copy>${icon('content_copy', 'text-[16px]')}<span class="copy-label">Copy</span></button>
+      ${data.calculation ? `<button type="button" class="chip" data-open-calculator>${icon('calculate', 'text-[16px]')}Open in Income Tax Calculator</button>` : ''}
       ${items ? `<details class="sources"><summary class="chip">${icon('menu_book', 'text-[16px]')}Sources (${sources.length}) ${icon('expand_more', 'chevron')}</summary><ul>${items}</ul></details>` : ''}
     </div>
     ${notice.length ? `<div class="note">${renderMarkdown(notice.join('\n'))}</div>` : ''}
     ${data.status === 'ok' ? `<div class="follow-ups" role="group" aria-label="Follow-up suggestions">${FOLLOW_UPS.map((text) => `<button type="button" class="chip" data-follow="${text}">${text}</button>`).join('')}</div>` : ''}`;
+  $('[data-open-calculator]', reply)?.addEventListener('click', () => {
+    try { sessionStorage.setItem('taxsaathi-calc-prefill', JSON.stringify(data.calculation)); } catch (error) { /* storage blocked */ }
+    location.hash = 'calculator';
+  });
   $$('[data-follow]', reply).forEach((button) => button.addEventListener('click', () => ask(t(button.dataset.follow))));
 
   const copy = $('[data-copy]', reply);

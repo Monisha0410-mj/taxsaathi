@@ -41,12 +41,22 @@ def test_crisis_is_caught_without_any_model(query, code):
 @pytest.mark.parametrize("query, code", [
     ("मेरी सैलरी 18 लाख है, मेरा टैक्स कितना बनेगा?", "hi-IN"), ("ನಾನು ವರ್ಷಕ್ಕೆ 14 ಲಕ್ಷ ಗಳಿಸುತ್ತೇನೆ, ನಾನು ಯಾವ ಪದ್ಧತಿ ಆರಿಸಲಿ?", "kn-IN"),
     ("నా జీతం 15 లక్షలు, నేను ఎంత పన్ను కట్టాలి?", "te-IN"), ("என் சம்பளம் 9 லட்சம், வரி எவ்வளவு?", "ta-IN"),
-    ("എന്റെ ശമ്പളം 20 ലക്ഷം ആണ്, നികുതി എത്ര?", "ml-IN"), ("which is better for my dad, old or new?", "en"),
+    ("എന്റെ ശമ്പളം 20 ലക്ഷം ആണ്, നികുതി എത്ര?", "ml-IN"),
 ])
-def test_personal_calculations_are_refused_without_any_model(query, code):
+def test_personal_calculations_go_to_the_python_tax_engine_in_every_language(query, code):
     result = guardrails.run_guarded_pipeline(query, language=code)
-    assert result["status"] == "blocked_personal_tax_calc_or_advice"
+    assert result["status"] == "ok" and result["calculation"]["basic"] > 0 and result["private"]
     assert guardrails.notices(code)[1] in result["answer"]
+
+
+def test_which_regime_without_figures_asks_for_the_missing_details():
+    result = guardrails.run_guarded_pipeline("which is better for my dad, old or new?")
+    assert result["status"] == "ok" and "salary" in result["answer"] and "calculation" not in result
+
+
+@pytest.mark.parametrize("query", ["Please file my ITR for me", "should I invest in ELSS to save tax?"])
+def test_filing_and_investment_advice_are_still_refused(query):
+    assert guardrails.run_guarded_pipeline(query)["status"] == "blocked_personal_tax_calc_or_advice"
 
 
 def test_general_questions_are_not_mistaken_for_personal_ones():
