@@ -21,7 +21,7 @@ def test_serve_ui_and_health():
 
     r_health = client.get("/health")
     assert r_health.status_code == 200
-    assert r_health.json() == {"status": "ok"}
+    assert r_health.json() == {"status": "ok", "storage": "temporary"}
 
 
 def test_announcements_filters():
